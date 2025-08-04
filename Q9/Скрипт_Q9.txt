@@ -1,0 +1,32 @@
+-- 01. Получение информации о пользователях.
+SELECT ID, user_login, user_email
+FROM wp_users;
+
+-- 02. Запуск транзакции
+START TRANSACTION;
+
+-- 03. Запрос на изменение login пользователя с id=2 на 'SavepointName'
+UPDATE wp_users
+SET user_login = 'SavepointName'
+WHERE ID = 2;
+
+-- 04. Создание savepoint
+SAVEPOINT GOTO_NICKNAME;
+
+-- 05. Запрос на изменение email пользователя с id=2 на 'transaction@transaction'
+UPDATE wp_users
+SET user_email = 'transaction@transaction'
+WHERE ID = 2;
+
+-- 06. Получение информации о пользователе с id=2
+SELECT ID, user_login, user_email
+FROM wp_users
+WHERE ID = 2;
+
+-- 07. Откат транзакции до savepoint GOTO_NICKNAME
+ROLLBACK TO SAVEPOINT GOTO_NICKNAME;
+
+-- 08. Получение информации о пользователе с id=2
+SELECT ID, user_login, user_email
+FROM wp_users
+WHERE ID = 2;

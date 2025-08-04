@@ -1,0 +1,32 @@
+-- 01. Запрос на получение имен и email пользователей
+SELECT ID, user_login, user_email 
+FROM wp_users;
+
+-- 02. Запуск транзакции
+START TRANSACTION;
+
+-- 03-1. Запрос на изменение login
+UPDATE wp_users
+SET user_login = 'TransactionName'
+WHERE ID = 3;
+
+-- 03-2. Запрос на изменение email
+UPDATE wp_users
+SET user_email = 'transaction@transaction.com'
+WHERE ID = 4;
+
+-- 04. Фиксация транзакции
+COMMIT;
+
+-- 05. Результат выполнения запросов на изменение
+SELECT ID, user_login, user_email
+FROM wp_users
+WHERE ID IN (3, 4);
+
+-- 06. Откат транзакции
+ROLLBACK;
+
+-- 07. Проверка значений после коммита отката транзакции
+SELECT ID, user_login, user_email
+FROM wp_users
+WHERE ID IN (3, 4);
